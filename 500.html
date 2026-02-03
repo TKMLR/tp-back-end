@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Erreur serveur{% endblock %}
+{% block content %}
+<h1>500 - Erreur serveur</h1>
+<p>Une erreur s'est produite. Réessayez plus tard.</p>
+<a href="{{ url_for('home') }}">Retour à la liste des livres</a>
+{% endblock %}

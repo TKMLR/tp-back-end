@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Liste des livres{% endblock %}
+{% block content %}
+<h1>Liste des livres</h1>
+
+
+<form method="get">
+    <div class="form-group">
+        <input type="text" name="search" placeholder="Rechercher par titre..." value="{{ search_title }}">
+        <select name="author">
+            <option value="">Tous les auteurs</option>
+            {% for author in authors %}
+                <option value="{{ author }}" {% if author_filter == author %}selected{% endif %}>{{ author }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filtrer</button>
+    </div>
+</form>
+
+
+<table>
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td><a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a></td>
+            <td>{{ book.author }}</td>
+            <td>
+                <a href="{{ url_for('book_edit', book_id=book.id) }}">Éditer</a> |
+                <form method="post" action="{{ url_for('book_delete', book_id=book.id) }}" 
+                      style="display:inline;" onsubmit="return confirm('Supprimer ce livre ?')">
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+{% if total > per_page %}
+<div>
+    {% if page > 1 %}
+        <a href="?page={{ page-1 }}{% if author_filter %}&author={{ author_filter }}{% endif %}{% if search_title %}&search={{ search_title }}{% endif %}">« Précédent</a>
+    {% endif %}
+    <span>Page {{ page }} sur {{ ((total-1)//per_page)+1 }}</span>
+    {% if end < total %}
+        <a href="?page={{ page+1 }}{% if author_filter %}&author={{ author_filter }}{% endif %}{% if search_title %}&search={{ search_title }}{% endif %}">Suivant »</a>
+    {% endif %}
+</div>
+{% endif %}
+
+<a href="{{ url_for('book_add') }}" class="btn btn-primary">Ajouter un livre</a>
+{% endblock %}
+
+

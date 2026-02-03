@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Supprimer le livre</h2>
+<p>Voulez-vous vraiment supprimer : <strong>{{ book.title }}</strong> ?</p>
+
+<form method="post">
+    <button type="submit">Oui, supprimer</button>
+</form>
+
+<a href="{{ url_for('home') }}">← Annuler</a>
+{% endblock %}
+

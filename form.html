@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{% if book %}Modifier{% else %}Ajouter{% endif %} un livre</h2>
+
+<form method="post">
+    <label>Titre :</label><br>
+    <input type="text" name="title" value="{{ book.title if book else '' }}"><br>
+    <label>Auteur :</label><br>
+    <input type="text" name="author" value="{{ book.author if book else '' }}"><br>
+    <button type="submit">{% if book %}Modifier{% else %}Ajouter{% endif %}</button>
+</form>
+
+<a href="{{ url_for('home') }}">← Retour à la liste</a>
+{% endblock %}
